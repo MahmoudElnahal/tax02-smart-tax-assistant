@@ -33,7 +33,12 @@ interface InvestorWorkspaceProps {
   statusBanner: string | null;
   errorBanner: string | null;
   hadPiiWarning: boolean;
-  onSendMessage: (text: string, attachments: PendingAttachment[], channel: 'text' | 'voice' | 'file') => Promise<void>;
+  onSendMessage: (
+    text: string,
+    attachments: PendingAttachment[],
+    channel: 'text' | 'voice' | 'file',
+    options?: { resetCase?: boolean }
+  ) => Promise<void>;
   onNewCase: () => void;
   onUpdateFactsAndReevaluate: (updatedFacts: CaseFacts) => Promise<void>;
   onFeedback: (messageId: string, feedback: 'up' | 'down') => void;
@@ -243,7 +248,7 @@ export function InvestorWorkspace({
   const handleTriggerScenario = async (prompt: string) => {
     setShowScenarios(false);
     setFileError(null);
-    await onSendMessage(prompt, [], 'text');
+    await onSendMessage(prompt, [], 'text', { resetCase: true });
   };
 
   return (
@@ -273,7 +278,7 @@ export function InvestorWorkspace({
               className="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-950 transition-colors hover:bg-amber-100 whitespace-nowrap shrink-0 dark:border-amber-700/70 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/50"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>سيناريوهات جاهزة (9)</span>
+              <span>سيناريوهات جاهزة ({PRESET_SCENARIOS.length})</span>
             </button>
 
             {showScenarios && (

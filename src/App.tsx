@@ -111,15 +111,26 @@ export default function App() {
   const handleSendMessage = async (
     rawText: string,
     attachments: PendingAttachment[],
-    channel: 'text' | 'voice' | 'file'
+    channel: 'text' | 'voice' | 'file',
+    options?: { resetCase?: boolean }
   ) => {
     setErrorBanner(null);
+    const shouldReset = Boolean(options?.resetCase);
+    const activeCaseId = shouldReset ? generateCaseId() : caseId;
+    const effectivePrevFacts = shouldReset ? createEmptyCaseFacts() : facts;
+
+    if (shouldReset) {
+      setCaseId(activeCaseId);
+      setFacts(effectivePrevFacts);
+      setHadPiiWarning(false);
+    }
+
     const userMsgId = `msg-u-${Date.now()}`;
     const displayMsg = rawText || `مرفق مستند (${attachments.map((a) => a.name).join('، ')})`;
 
     const optimisticUserMsg: ChatMessage = {
       id: userMsgId,
-      caseId,
+      caseId: activeCaseId,
       sender: 'user',
       language: detectLanguageHeuristic(displayMsg),
       timestamp: new Date().toISOString(),
@@ -128,23 +139,29 @@ export default function App() {
       inputChannel: channel,
     };
 
-    setMessages((prev) => [...prev, optimisticUserMsg]);
+    if (shouldReset) {
+      setMessages([optimisticUserMsg]);
+    } else {
+      setMessages((prev) => [...prev, optimisticUserMsg]);
+    }
     setIsSending(true);
     setStatusBanner('تم استلام رسالتك — جارٍ فهم موضوع الاستفسار ومراجعة المصادر المعتمدة...');
 
     try {
-      const historySummary = messages
-        .slice(-4)
-        .map((m) => `${m.sender}: ${m.rawInput.slice(0, 120)}`)
-        .join('\n');
+      const historySummary = shouldReset
+        ? ''
+        : messages
+            .slice(-4)
+            .map((m) => `${m.sender}: ${m.rawInput.slice(0, 120)}`)
+            .join('\n');
 
       const resp = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          caseId,
+          caseId: activeCaseId,
           message: rawText,
-          prevFacts: facts,
+          prevFacts: effectivePrevFacts,
           attachments,
           historySummary,
         }),
@@ -168,7 +185,7 @@ export default function App() {
         const linkedRuleId = data.evaluation.matchedRuleIds?.[0] || '';
         const newReferral: ReferralCard = {
           id: newReferralId,
-          caseId,
+          caseId: activeCaseId,
           createdAt: new Date().toISOString(),
           questionText: data.scrubbedMessage || displayMsg,
           attachments: attachments.map((a) => a.name),
@@ -195,7 +212,7 @@ export default function App() {
 
       const assistantMsg: ChatMessage = {
         id: `msg-a-${Date.now()}`,
-        caseId,
+        caseId: activeCaseId,
         sender: 'assistant',
         language: data.language,
         timestamp: new Date().toISOString(),
@@ -211,7 +228,7 @@ export default function App() {
       setMessages((prev) => [...prev, assistantMsg]);
 
       const analyticsRec: CaseAnalyticsRecord = {
-        caseId,
+        caseId: activeCaseId,
         createdAt: new Date().toISOString(),
         topic: getTopicLabelAr(data.mergedFacts.requestedTopic),
         decision: data.evaluation.decision,
@@ -234,7 +251,10 @@ export default function App() {
   const handleUpdateFactsAndReevaluate = async (updatedFacts: CaseFacts) => {
     setFacts(updatedFacts);
     const lastLang = messages[messages.length - 1]?.language ?? 'ar';
-    const evalResult = evaluateTaxCase(updatedFacts, lastLang);
+    const evalResult = evaluateTaxCase(updatedFacts, lastLang, {
+      prevFacts: facts,
+      userMessage: 'تحديث بيانات الحالة',
+    });
     const followUps = buildDeterministicFollowUps(evalResult, lastLang);
 
     const steps: PipelineStepStatus[] = [

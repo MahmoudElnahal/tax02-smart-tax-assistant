@@ -8,11 +8,125 @@ export type SourceTrustStatus = 'موثق' | 'جزئي' | 'معلّق';
 
 export type DecisionAction =
   | 'ANSWERED'
+  | 'PARTIALLY_COVERED'
   | 'NEED_DATA'
   | 'ESCALATE_REVIEW'
   | 'ABSTAIN_CONFLICT'
   | 'ABSTAIN_OUT_OF_SCOPE'
   | 'SUSPEND_SOURCE';
+
+export type RequestIntentType =
+  | 'text_interpretation'
+  | 'legal_application'
+  | 'burden_of_proof'
+  | 'missing_info_analysis'
+  | 'economic_justification'
+  | 'economic_independence'
+  | 'contradiction_detection'
+  | 'compound_inquiry';
+
+export type InventoryOwnershipTiming =
+  | 'upon_delivery'
+  | 'upon_sale'
+  | 'deferred_settlement'
+  | 'unclear';
+
+export type RiskBearerType =
+  | 'entity_itself'
+  | 'origin_company'
+  | 'shared_or_unclear';
+
+export type InvoiceNatureType =
+  | 'actual_sale'
+  | 'accounting_settlement'
+  | 'deferred_batch'
+  | 'unclear';
+
+export interface ActivitySplittingFacts {
+  hasFamilyRelationship: boolean | null;
+  hasSharedSuppliers: boolean | null;
+  hasSharedTransport: boolean | null;
+  hasSharedPremisesOrStaff: boolean | null;
+  hasSeparateCommercialReg: boolean | null;
+  hasSeparateTaxFile: boolean | null;
+  hasSeparateAccountsOrInvoices: boolean | null;
+  isPreExistingActivitySplit: boolean | null;
+  economicJustificationClaimed: string | null;
+  separateManagementOrDecision: boolean | null;
+  combinedTurnoverExceeds20M: boolean | null;
+  inventoryOwnershipTransferTiming?: InventoryOwnershipTiming | null;
+  riskBearer?: RiskBearerType | null;
+  invoiceNature?: InvoiceNatureType | null;
+  hasBankTransfersBetweenEntities?: boolean | null;
+  hasIndependentPricing?: boolean | null;
+  returnsRiskBearer?: RiskBearerType | null;
+  hasIndependentCustomers?: boolean | null;
+  usesOtherCompanyWarehouse?: boolean | null;
+  usesOtherCompanyEmployees?: boolean | null;
+}
+
+export interface EconomicIndependenceMatrix {
+  triggered: boolean;
+  threeAxisDistinctionAr: {
+    apparentLegalAr: string;
+    operationalAr: string;
+    economicAr: string;
+  };
+  threeAxisDistinctionEn: {
+    apparentLegalEn: string;
+    operationalEn: string;
+    economicEn: string;
+  };
+  ownershipTransferTimingAr: string;
+  ownershipTransferTimingEn: string;
+  riskAnalysisAr: string;
+  riskAnalysisEn: string;
+  invoiceAndSettlementNatureAr: string;
+  invoiceAndSettlementNatureEn: string;
+  commercialChainRelationAr: string;
+  commercialChainRelationEn: string;
+  supportingIndependenceAr: string[];
+  supportingIndependenceEn: string[];
+  requiringExaminationAr: string[];
+  requiringExaminationEn: string[];
+  impactOfNewFactsAr: string;
+  impactOfNewFactsEn: string;
+  missingInfoAndDocsAr: string[];
+  missingInfoAndDocsEn: string[];
+  legallyCertainAr: string[];
+  legallyCertainEn: string[];
+  notYetResolvedAr: string[];
+  notYetResolvedEn: string[];
+}
+
+export interface LegalLayersBreakdown {
+  explicitLegalTextAr: string;
+  explicitLegalTextEn: string;
+  legalInterpretationAr: string;
+  legalInterpretationEn: string;
+  factApplicationAr: string;
+  factApplicationEn: string;
+  unresolvedOrMissingAr: string;
+  unresolvedOrMissingEn: string;
+}
+
+export interface SubQuestionAnswer {
+  id: string;
+  subQuestionAr: string;
+  subQuestionEn: string;
+  answerAr: string;
+  answerEn: string;
+  ruleId: string;
+  lawCitation: string;
+}
+
+export interface ContradictionReport {
+  detected: boolean;
+  conflictingStatementsAr: string[];
+  conflictingStatementsEn: string[];
+  clarifyingQuestionAr: string;
+  clarifyingQuestionEn: string;
+}
 
 export type RequestedTopic =
   | 'tax_calculation'
@@ -45,6 +159,7 @@ export interface CaseFacts {
   isFirstExceedanceIn5Years: boolean | null;
   activitySplittingMentioned: boolean | null;
   missingFieldPromptCount: number;
+  activitySplittingFacts?: ActivitySplittingFacts;
 }
 
 export interface LegalCitation {
@@ -77,6 +192,7 @@ export interface RuleEvaluationOutput {
   decision: DecisionAction;
   matchedRuleIds: string[];
   trustStatus: SourceTrustStatus;
+  coverageStatusAr?: 'مغطى بالكامل' | 'مغطى جزئيًا' | 'غير مغطى' | 'معلق لتعارض' | 'خارج النطاق';
   missingFields: Array<{
     field: keyof CaseFacts;
     labelAr: string;
@@ -100,6 +216,22 @@ export interface RuleEvaluationOutput {
   legalReviewPoint?: string;
   needsReferral: boolean;
   expiryAlert?: string;
+  detectedIntents?: RequestIntentType[];
+  legalLayers?: LegalLayersBreakdown;
+  subQuestionAnswers?: SubQuestionAnswer[];
+  burdenOfProofAr?: string;
+  burdenOfProofEn?: string;
+  contradiction?: ContradictionReport;
+  advisoryIndicatorsNoticeAr?: string;
+  advisoryIndicatorsNoticeEn?: string;
+  clarifyingQuestionsAr?: string[];
+  clarifyingQuestionsEn?: string[];
+  economicIndependenceAnalysis?: EconomicIndependenceMatrix;
+  hypotheticalIsolated?: boolean;
+  verificationCheck?: {
+    passed: boolean;
+    notesAr: string;
+  };
 }
 
 export interface KnowledgeChunk {
