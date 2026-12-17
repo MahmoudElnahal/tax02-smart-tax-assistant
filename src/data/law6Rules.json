@@ -1,0 +1,175 @@
+{
+  "metadata": {
+    "title": "محرك قواعد النظام الضريبي المبسط — القانون 6 لسنة 2025 وقرار وزير المالية 420 لسنة 2025",
+    "scope": "المشروعات التي لا يتجاوز رقم أعمالها السنوي 20 مليون جنيه مصري",
+    "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+    "status": "مسودة موثقة المصدر حتى اعتماد المختص",
+    "privacyStandard": "القانون 151 لسنة 2020 لحماية البيانات الشخصية — لا يُطلب رقم قومي أو رقم تسجيل ضريبي"
+  },
+  "rules": [
+    {
+      "id": "TAX-001",
+      "titleAr": "شرائح الضريبة النسبية المبسطة على حجم الأعمال",
+      "titleEn": "Simplified Proportional Tax Brackets on Annual Turnover",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (10) بنود (1–5)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "موثق",
+      "brackets": [
+        { "min": 0, "max": 500000, "maxInclusive": false, "rate": 0.004, "label": "أقل من 500,000 جنيه (0.4%)" },
+        { "min": 500000, "max": 2000000, "maxInclusive": false, "rate": 0.005, "label": "من 500,000 إلى أقل من 2,000,000 جنيه (0.5%)" },
+        { "min": 2000000, "max": 3000000, "maxInclusive": false, "rate": 0.0075, "label": "من 2,000,000 إلى أقل من 3,000,000 جنيه (0.75%)" },
+        { "min": 3000000, "max": 10000000, "maxInclusive": false, "rate": 0.01, "label": "من 3,000,000 إلى أقل من 10,000,000 جنيه (1%)" },
+        { "min": 10000000, "max": 20000000, "maxInclusive": true, "rate": 0.015, "label": "من 10,000,000 حتى 20,000,000 جنيه (1.5%)" }
+      ],
+      "base": "حجم الأعمال السنوي (وليس صافي الربح)"
+    },
+    {
+      "id": "TAX-002",
+      "titleAr": "حكم تجاوز حد الـ 20 مليون جنيه",
+      "titleEn": "Exceeding the EGP 20 Million Turnover Threshold",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (10) فقرة (2)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "موثق",
+      "maxExceedancePercent": 20,
+      "maxExceedanceCountIn5Years": 1,
+      "continuedRate": 0.015
+    },
+    {
+      "id": "CRIT-001",
+      "titleAr": "معيار تحديد حجم الأعمال السنوي",
+      "titleEn": "Annual Turnover Determination Criterion",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (2)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "موثق"
+    },
+    {
+      "id": "JOIN-001",
+      "titleAr": "الانضمام وتقديم طلب الاستفادة من النظام المبسط",
+      "titleEn": "Joining the Simplified Tax Regime",
+      "lawName": "القانون رقم 6 لسنة 2025 وقرار وزير المالية 420 لسنة 2025",
+      "article": "المادتان (1 و 3) من القانون 6 وقرار 420 لسنة 2025",
+      "effectiveDate": "القانون 6 سارٍ من 1 مارس 2025؛ وقرار 420 من اليوم التالي لنشره بالوقائع المصرية",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025",
+      "trustStatus": "موثق",
+      "formNumber": "نموذج (1/10 طلبات)",
+      "channel": "القناة الإلكترونية لمصلحة الضرائب المصرية",
+      "fees": "غير محدد في المرجع"
+    },
+    {
+      "id": "EXCL-001",
+      "titleAr": "استثناء الاستشارات المهنية المركزة (90% فأكثر لعميل أو عميلين)",
+      "titleEn": "Concentrated Professional Consulting Exclusion & Ministerial Exception",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (4) بند (1) والفقرة الأخيرة (صلاحية الاستثناء لوزير المالية)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "جزئي",
+      "thresholdPercent": 90,
+      "maxClientCount": 2,
+      "action": "إحالة للمراجعة المختصة لاحتمال صدور قرار استثناء من وزير المالية — لا يرفض آليًا"
+    },
+    {
+      "id": "EXCL-002",
+      "titleAr": "تجزئة النشاط وعبء الإثبات",
+      "titleEn": "Activity Splitting & Burden of Proof",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (4) بند (2)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "جزئي",
+      "action": "لا يُفعَّل آليًا؛ عبء الإثبات يقع على مصلحة الضرائب وتُحال الحالة للمراجعة"
+    },
+    {
+      "id": "EXIT-001",
+      "titleAr": "ضوابط العدول عن الاستفادة من النظام المبسط",
+      "titleEn": "Opt-Out / Withdrawal Lock-In Period",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المادة (5) — مدة الالتزام والعدول (5 سنوات)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "موثق",
+      "lockInYears": 5,
+      "startCondition": "اليوم التالي لتقديم طلب الاستفادة"
+    },
+    {
+      "id": "BOOK-001",
+      "titleAr": "القائمة الحصرية للسجلات والدفاتر المبسطة",
+      "titleEn": "Exclusive Simplified Bookkeeping & Records List",
+      "lawName": "القانون رقم 6 لسنة 2025 وقرار وزير المالية 420 لسنة 2025",
+      "article": "المادة (13) من القانون 6 وقرار وزير المالية 420 لسنة 2025",
+      "effectiveDate": "القانون 6 سارٍ من 1 مارس 2025 (مع تأكيد عدم الإخلال بها في القانون 150 لسنة 2026 م 38)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025",
+      "trustStatus": "موثق",
+      "exclusiveRecords": [
+        "سجل الأصول الثابتة",
+        "سجل مخزون الخامات",
+        "دفتر يومية المبيعات",
+        "دفتر يومية المشتريات",
+        "دفتر ملخص الضريبة",
+        "الفاتورة / الإيصال الإلكتروني"
+      ]
+    },
+    {
+      "id": "RET-001",
+      "titleAr": "تعارض رقم نموذج الإقرار الضريبي السنوي",
+      "titleEn": "Annual Tax Return Form Number Conflict",
+      "lawName": "قرار وزير المالية 420 لسنة 2025 مقابل الدليل المصوّر",
+      "article": "نماذج الإقرارات (20 إقرارات مقابل 3 إقرارات)",
+      "effectiveDate": "معلّق لحين حسم التعارض",
+      "sourceUrl": "/assets/aistudio/the_tax_incentives_and_facilitation_guide.v1_29d18797.pdf",
+      "officialPortalUrl": "https://portal.eta.gov.eg/ar/news/qrar-wzyr-almalyt-rqm-420-lsnt-2025",
+      "trustStatus": "معلّق",
+      "conflictSources": [
+        "قرار وزير المالية 420 لسنة 2025 وإعلان المصلحة: نموذج (20) إقرارات",
+        "النسخة المصورة في دليل الخدمات: نموذج (3) إقرارات"
+      ]
+    },
+    {
+      "id": "EXEMPT-001",
+      "titleAr": "الإعفاءات الضريبية: الدمغة ورسم التنمية والتوثيق والأرباح الرأسمالية وتوزيعات الأرباح",
+      "titleEn": "Stamp Duty, Development Fee, Notarization, Capital Gains & Dividend Exemptions",
+      "lawName": "القانون رقم 6 لسنة 2025",
+      "article": "المواد (7 و 8 و 9 و 11)",
+      "effectiveDate": "1 مارس 2025 (الجريدة الرسمية العدد 6 مكرر (و) في 12 فبراير 2025 — المادة 16)",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://www.eta.gov.eg/sites/default/files/2025-02/law_no.6.of_.2025.pdf",
+      "trustStatus": "موثق"
+    },
+    {
+      "id": "FACIL-001",
+      "titleAr": "التيسيرات الإجرائية: القيمة المضافة ربع السنوية، تسوية المرتبات، الفحص بعد 5 سنوات، ورد الرصيد الدائن",
+      "titleEn": "Procedural Facilitations: Quarterly VAT, Annual Payroll Reconciliation, 5-Year Audit Deferral & 3-Month VAT Refund",
+      "lawName": "القانون رقم 6 لسنة 2025 والقانون رقم 149 لسنة 2026",
+      "article": "المادتان (11 و 12) من القانون 6 + المادة (30/1/3) المضافة بالقانون 149 لسنة 2026",
+      "effectiveDate": "القانون 6 سارٍ من 1 مارس 2025؛ وتعديل القانون 149 سارٍ من 29 يوليو 2026",
+      "sourceUrl": "/assets/aistudio/law_no.6.of_.2025__1__d3d0ea59.pdf",
+      "officialPortalUrl": "https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.of_.2026.pdf",
+      "trustStatus": "موثق"
+    },
+    {
+      "id": "SOURCE-001",
+      "titleAr": "حدود النطاق: القوانين 5 و7 لسنة 2025 و148 و151 و152 و153 لسنة 2026 والتعليمات وإعلانات المصلحة",
+      "titleEn": "Scope Boundary: Laws 5 & 7/2025, Laws 148/151/152/153 of 2026, Instructions & ETA Notices",
+      "lawName": "القوانين 5 و7 لسنة 2025 و148 و151 و152 و153 لسنة 2026 والتعليمات 17 و25 و8",
+      "article": "خارج نطاق النظام الضريبي المبسط (القانون 6 لسنة 2025)",
+      "effectiveDate": "خارج النطاق — يُحال للموظف المختص",
+      "sourceUrl": "/assets/aistudio/law_no.5.of_.2025_0cdd8988.pdf",
+      "officialPortalUrl": "https://portal.eta.gov.eg/ar/content/aladlt-altryfyt-lmbadrt-alhwafz-w-altshylat-aldrybyt",
+      "trustStatus": "معلّق"
+    }
+  ]
+}

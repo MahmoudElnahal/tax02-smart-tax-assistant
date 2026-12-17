@@ -1,0 +1,6 @@
+{
+  "name": "منصة التيسير والاستخبارات الضريبية الذكية",
+  "description": "منصة ذكية للاستعلام والإحالة الضريبية وفق القانون 6 لسنة 2025 وقرار وزير المالية 420 لسنة 2025 — مسار TAX-02 (هاكاثون IMPACT 2026).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
